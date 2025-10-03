@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Undangan Pernikahan Reza & Nabila</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0; padding: 0;
+      background: #4B2E2E;
+      color: #fff;
+    }
+    body::before, body::after {
+      content:"";
+      position: fixed; top:0; bottom:0; width:40px;
+      background:url('https://i.ibb.co/ZM9C9gG/batik-pattern.png') repeat-y;
+      background-size: cover;
+      z-index: 999;
+    }
+    body::before { left:0; }
+    body::after { right:0; }
+    .hero {
+      background:url('https://upload.wikimedia.org/wikipedia/commons/6/62/Joglo_house_in_Indonesia.jpg') center/cover;
+      position:relative; color:white; padding:80px 20px; text-align:center;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5);
+    }
+    .hero-content { position:relative; z-index:2; }
+    .hero h1 {
+      font-family:"Playfair Display", serif; font-size:32px; margin:0; color:#FFD700;
+    }
+    .hero p { font-size:16px; margin-top:10px; }
+    .content { padding:20px; max-width:600px; margin:auto; }
+    .card {
+      background:#FAF3E0; color:#4B2E2E;
+      padding:20px; border-radius:10px;
+      margin:20px 0; box-shadow:0 2px 6px rgba(0,0,0,0.3);
+      text-align:center;
+    }
+    .card h2 { font-family:"Playfair Display", serif; color:#8B5E3C; margin-top:0; }
+    #countdown {
+      font-size:20px; font-weight:bold;
+      color:#FFD700; margin-top:15px;
+    }
+    .qr { text-align:center; margin:30px 0; }
+    .qr img { width:150px; border:5px solid #FFD700; border-radius:10px; }
+    .music-player {
+      position:fixed; bottom:10px; right:10px;
+      background:#fff; border-radius:8px; padding:5px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Reza Mahardika &amp; Nabila Firmahandari</h1>
+      <p>21 Januari 2026 • Pekuncen, Tersono, Batang, Jawa Tengah</p>
+    </div>
+  </section>
+  <section class="content">
+    <div class="card">
+      <h2>Akad Nikah</h2>
+      <p>Rabu, 21 Januari 2026 • 09.00 WIB</p>
+    </div>
+    <div class="card">
+      <h2>Resepsi</h2>
+      <p>Rabu, 21 Januari 2026 • 11.00 - 15.00 WIB</p>
+    </div>
+    <div class="card">
+      <h2>Hitung Mundur</h2>
+      <div id="countdown"></div>
+    </div>
+    <div class="card qr">
+      <h2>Lokasi Acara</h2>
+      <p>Pekuncen, Tersono, Batang, Jawa Tengah</p>
+      <a href="https://www.google.com/maps/place/Pekuncen,+Tersono,+Batang,+Jawa+Tengah" target="_blank">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.google.com/maps/place/Pekuncen,+Tersono,+Batang,+Jawa+Tengah" alt="QR Code Lokasi" />
+      </a>
+    </div>
+  </section>
+  <div class="music-player">
+    <iframe width="250" height="80" src="https://www.youtube.com/embed/yKJvR2yJx2g?autoplay=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+  <script>
+    var countDownDate = new Date("Jan 21, 2026 09:00:00").getTime();
+    var x = setInterval(function() {
+      var now = new Date().getTime();
+      var distance = countDownDate - now;
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML =
+        days + " Hari " + hours + " Jam " + minutes + " Menit " + seconds + " Detik";
+      if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "Hari Bahagia Telah Tiba!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
